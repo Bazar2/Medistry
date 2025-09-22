@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="py-5 text-white" style="background-image:url('/static/img/hero.jpg'); background-size:cover;">
+  <div class="container py-5">
+    <h1 class="display-5">Clinica Ta — Sănătatea zâmbetului tău</h1>
+    <p>Implantologie • Estetică dentară • Protetică • Ortodonție</p>
+    <a class="btn btn-primary" href="#contact">Programează-te</a>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <h2 class="mb-4">Servicii principale</h2>
+    <div class="row">
+      {% for s in services %}
+      <div class="col-md-4">
+        <div class="card mb-4">
+          {% if s.image %}
+            <img src="{{ s.image.url }}" class="card-img-top" alt="{{ s.title }}">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ s.title }}</h5>
+            <p class="card-text">{{ s.description|truncatechars:120 }}</p>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p>Nu există servicii încă.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="mb-4">Contactează-ne</h2>
+    <form method="post" action="{% url 'contact' %}">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary">Trimite</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
