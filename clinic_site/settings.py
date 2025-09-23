@@ -14,6 +14,7 @@ DEBUG = os.environ.get("DEBUG", "False") == "True"
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'medistry.onrender.com']
 
 
+
 # ======================
 # INSTALLED APPS
 # ======================
